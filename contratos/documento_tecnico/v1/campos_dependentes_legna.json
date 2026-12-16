@@ -231,8 +231,13 @@
    "bloqueia": "orcamento",
    "ausente_no_pdf": "nunca_aparece",
    "evidencia_inspecao": "Zero ocorrências no PDF inspecionado (SketchUp LayOut, 34 págs).",
-   "formulario_ref": [],
-   "lacuna_formulario": "LACUNA: o formulário atual não pergunta regra de parafusos/fixações (só a tabela 'ferragens' genérica). Incluir campo antes de enviar à Legna."
+   "formulario_ref": [
+    "Campos:fab.fixacao_montagem",
+    "Campos:fab.fixacao_parede",
+    "Campos:fab.acessorios_arremates",
+    "tabela:fixacoes.tipo",
+    "tabela:fixacoes.descricao"
+   ]
   },
   {
    "id": "acess.led_perfil_comprimento",
@@ -424,6 +429,20 @@
     "tabela:ferragens.preco_unitario",
     "tabela:ferragens.fornecedor",
     "tabela:ferragens.data_preco"
+   ]
+  },
+  {
+   "id": "preco.fixacao",
+   "categoria": "preços e fornecedores",
+   "descricao": "Preço de parafusos e fixações (unidade de compra), fornecedor e data",
+   "bloqueia": "orcamento",
+   "ausente_no_pdf": "nunca_aparece",
+   "evidencia_inspecao": "Zero ocorrências no PDF inspecionado (SketchUp LayOut, 34 págs).",
+   "formulario_ref": [
+    "tabela:fixacoes.preco_unitario",
+    "tabela:fixacoes.unidade_compra",
+    "tabela:fixacoes.fornecedor",
+    "tabela:fixacoes.data_preco"
    ]
   },
   {

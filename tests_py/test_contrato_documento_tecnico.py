@@ -112,7 +112,7 @@ def test_registro_cobre_as_categorias_pedidas_e_nao_tem_valores_comerciais():
 
 def test_registro_aponta_lacunas_do_formulario_sem_escondê_las():
     lacunas = {c["id"] for c in REG if "lacuna_formulario" in c}
-    assert {"acess.parafusos_cavilhas", "mat.superficie_aplicacao"} <= lacunas
+    assert lacunas == {"mat.superficie_aplicacao"}                                              # parafusos/fixações ganharam campos no formulário (fase2, commit 8e189f8)
     assert all(c["formulario_ref"] or "lacuna_formulario" in c for c in REG)                   # todo campo está ligado ao formulário OU tem lacuna declarada
 
 
