@@ -4,7 +4,7 @@
 
 ## Arquivos
 - `levantamento/campos.py`: perguntas, tipos, unidades e criticidade (fonte única). Sem valores comerciais.
-- `levantamento/formulario_levantamento_legna.xlsx`: o que a Legna recebe. Abas: LEIA-ME, **Campos** (60 itens únicos, 28 que bloqueiam o orçamento), **materiais**, **fitas**, **ferragens**, **terceirizados**, **fornecedores**, **regra_dobradica**, **regra_corredica** (tabelas, 30 linhas cada).
+- `levantamento/formulario_levantamento_legna.xlsx`: o que a Legna recebe. Abas: LEIA-ME, **Campos** (63 itens únicos, 29 que bloqueiam o orçamento), **materiais**, **fitas**, **ferragens**, **terceirizados**, **fornecedores**, **regra_dobradica**, **regra_corredica** e **fixacoes** (parafusos e fixações) (tabelas, 30 linhas cada).
 - `levantamento/formulario.py`: `gerar`, `validar`, `exportar`.
 
 ## Os três status
@@ -22,9 +22,12 @@ python -m levantamento.formulario gerar levantamento/formulario_levantamento_leg
 python -m levantamento.formulario validar arquivo_preenchido.xlsx      # resumo, erros, "pronto_para_orcamento"
 python -m levantamento.formulario exportar arquivo_preenchido.xlsx saida.json   # confirmados + provisórios separados
 ```
-`pronto_para_orcamento` só é verdadeiro quando não há erro, os 28 campos críticos estão **confirmados** e existe ao menos uma linha confirmada em materiais, fitas, ferragens e regra_dobradica.
+`pronto_para_orcamento` só é verdadeiro quando não há erro, os 29 campos críticos estão **confirmados** e existe ao menos uma linha confirmada em materiais, fitas, ferragens e regra_dobradica.
 
 ## Limites
 - É um levantamento; **não está ligado** ao motor nem à configuração (`config/`): a ligação vem depois da aprovação da estrutura e da consolidação.
 - A lista de perguntas é minha; a Legna pode ter regras que não perguntei (campo texto livre "observação" em cada linha).
 - xlsx preenchido à mão aceita erros de digitação; por isso existe o validador.
+
+## Atualização: parafusos e fixações
+Incluídos após a aprovação da especificação do contrato `documento_tecnico` (que apontava essa lacuna): 3 campos em *Regras de fabricação* (`fab.fixacao_montagem` crítico, `fab.fixacao_parede`, `fab.acessorios_arremates`) e a aba `fixacoes` (tipo, descrição, unidade de compra, preço, fornecedor, data, regra de uso). Nenhum valor foi preenchido.

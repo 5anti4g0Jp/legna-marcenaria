@@ -17,6 +17,7 @@ COMUNS = ["status", "valor", "fonte", "data_fonte", "confirmado_por", "justifica
 
 OPC_MATERIAL = ["MDF", "MDP", "MDF ultra/ultrafino", "compensado", "madeira maciça", "vidro", "espelho", "outro"]
 OPC_SIMNAO = ["sim", "nao"]
+OPC_FIXACAO = ["parafuso", "cavilha", "minifix/excêntrico", "bucha", "cantoneira/suporte", "tampa/arremate", "batente/amortecedor", "outro"]
 
 
 def C(id, secao, rotulo, ajuda, tipo, unidade="", crit="importante", alimenta="orcamento", opcoes=None):
@@ -78,6 +79,9 @@ CAMPOS = [
     C("fab.fita_bordas", "5 Regras de fabricação", "Quais bordas levam fita, por tipo de peça", "Descreva por peça (laterais, base, topo, prateleiras, portas, fundo...).", "texto", crit="bloqueia_orcamento", alimenta="regras"),
     C("fab.fita_desperdicio", "5 Regras de fabricação", "Desperdício de fita de borda na compra", "", "percentual", "%", "bloqueia_orcamento", "compra"),
     C("fab.fundo_divisao", "5 Regras de fabricação", "Fundo maior que a chapa: como é emendado", "", "texto", crit="importante", alimenta="regras"),
+    C("fab.fixacao_montagem", "5 Regras de fabricação", "Fixações de montagem do corpo: ferragens e quantidade", "Quais ferragens unem laterais, base, topo, divisórias e prateleiras fixas (parafusos, cavilhas, minifix/excêntrico, outras) e quantas por junção ou por módulo. Descreva por tipo de junção.", "texto", crit="bloqueia_orcamento", alimenta="regras"),
+    C("fab.fixacao_parede", "5 Regras de fabricação", "Fixação do módulo à parede ou à estrutura", "Buchas, parafusos, cantoneiras e suportes (armário aéreo, painel, rodabase): tipo e quantidade por módulo ou por metro.", "texto", crit="importante", alimenta="regras"),
+    C("fab.acessorios_arremates", "5 Regras de fabricação", "Acessórios e arremates por módulo", "Tampas de parafuso, batentes, amortecedores, niveladores/pezinhos, passa-fios e outros itens pequenos: quais entram e quantos por módulo.", "texto", crit="importante", alimenta="orcamento"),
     C("fab.usinagens", "5 Regras de fabricação", "Usinagens especiais (CNC, rebaixos, furos) e como são cobradas", "", "texto", crit="importante", alimenta="orcamento"),
     C("fab.montagem_local", "5 Regras de fabricação", "O que é montado na marcenaria e o que é montado no cliente", "", "texto", crit="importante", alimenta="orcamento"),
 
@@ -122,9 +126,13 @@ TABELAS = [
     T("fitas", "Fitas de borda", "Uma linha por cor/acabamento e medida.", [
         col("cor_acabamento", "Cor / acabamento", "texto"), col("largura_mm", "Largura", "numero", "mm"), col("espessura_mm", "Espessura", "numero", "mm"),
         col("unidade_venda", "Unidade de venda (rolo/metro) e tamanho do rolo", "texto"), col("preco_unitario", "Preço por metro", "moeda_brl", "R$/m"), col("fornecedor", "Fornecedor", "texto"), col("data_preco", "Data do preço", "data")]),
-    T("ferragens", "Ferragens", "Dobradiças, corrediças, puxadores, pinos, sistemas de correr, etc. Uma linha por item comprado.", [
+    T("ferragens", "Ferragens", "Dobradiças, corrediças, puxadores, pinos, sistemas de correr, etc. Uma linha por item comprado. Parafusos, cavilhas, buchas e demais fixações vão na aba 'fixacoes'.", [
         col("categoria", "Categoria", "texto"), col("descricao", "Descrição (modelo/medida)", "texto"), col("unidade", "Unidade de compra", "texto"), col("preco_unitario", "Preço por unidade", "moeda_brl", "R$"),
         col("fornecedor", "Fornecedor", "texto"), col("data_preco", "Data do preço", "data"), col("regra_uso", "Quando é usada (regra)", "texto", obrig=False)]),
+    T("fixacoes", "Parafusos e fixações", "Parafusos, cavilhas, minifix/excêntricos, buchas, cantoneiras, tampas de parafuso, batentes... Uma linha por item comprado, com a regra de uso (quando e quantos).", [
+        col("tipo", "Tipo", "lista", opcoes=OPC_FIXACAO), col("descricao", "Descrição (modelo/medida)", "texto"), col("unidade_compra", "Unidade de compra (un, caixa com N, cento...)", "texto"),
+        col("preco_unitario", "Preço por unidade de compra", "moeda_brl", "R$"), col("fornecedor", "Fornecedor", "texto"), col("data_preco", "Data do preço", "data"),
+        col("regra_uso", "Quando é usada e quantos por junção/módulo", "texto", obrig=False)]),
     T("terceirizados", "Itens de terceiros e especiais", "Vidro, espelho, palhinha, LED, pedra, estofado, serviços de CNC... Uma linha por item.", [
         col("descricao", "Descrição", "texto"), col("unidade", "Unidade de cobrança (m², un, m...)", "texto"), col("preco_unitario", "Preço por unidade", "moeda_brl", "R$"),
         col("fornecedor", "Fornecedor / prestador", "texto"), col("data_preco", "Data do preço", "data")]),

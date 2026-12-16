@@ -113,3 +113,26 @@ def test_campos_removidos_ou_id_alterado_sao_detectados(wb_path):
     wb = load_workbook(wb_path); ws = wb["Campos"]; ws.cell(2, 1, "campo.inventado"); wb.save(wb_path)
     e = F.validar(wb_path)["erros"]
     assert any("campo desconhecido" in x for x in e) and any("linha removida" in x for x in e)
+
+
+# ---------------------------------------------------------------- parafusos e fixações (campo incluído após aprovação da especificação do contrato)
+def test_campos_e_tabela_de_parafusos_e_fixacoes_existem_sem_valores():
+    ids = {c["id"] for c in K.CAMPOS}
+    assert {"fab.fixacao_montagem", "fab.fixacao_parede", "fab.acessorios_arremates"} <= ids
+    assert next(c for c in K.CAMPOS if c["id"] == "fab.fixacao_montagem")["criticidade"] == "bloqueia_orcamento"
+    t = next(t for t in K.TABELAS if t["nome"] == "fixacoes")
+    assert {c["id"] for c in t["colunas"]} == {"tipo", "descricao", "unidade_compra", "preco_unitario", "fornecedor", "data_preco", "regra_uso"}
+    assert "parafuso" in next(c for c in t["colunas"] if c["id"] == "tipo")["opcoes"]
+    wb = load_workbook(FORM)
+    assert "fixacoes" in wb.sheetnames
+    assert all(c.value in (None, "") for row in wb["fixacoes"].iter_rows(min_row=3, min_col=2) for c in row)       # tabela nasce vazia
+
+
+def test_fixacoes_seguem_as_regras_de_status(wb_path):
+    linha = dict(tipo="parafuso", descricao="TESTE fictício", unidade_compra="cento", preco_unitario=1, fornecedor="TESTE", data_preco="2026-10-01")
+    _set(wb_path, "fixacoes", 3, status="confirmado", **linha)
+    assert any("exige fonte" in e for e in F.validar(wb_path)["erros"])
+    _set(wb_path, "fixacoes", 3, fonte="TESTE", data_fonte="2026-10-01", confirmado_por="Pessoa de Teste")
+    r = F.validar(wb_path); assert r["ok"] and r["tabelas"]["fixacoes"][0]["uso_comercial"] is True
+    _set(wb_path, "fixacoes", 4, status="confirmado", **{**linha, "tipo": "talvez"}, fonte="TESTE", data_fonte="2026-10-01", confirmado_por="Pessoa de Teste")
+    assert any("fora das opções" in e for e in F.validar(wb_path)["erros"])
