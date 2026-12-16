@@ -35,7 +35,7 @@ def test_coordenadas_batem_com_o_pdf_e_com_a_etapa0_e_sao_unicas():
     assert all([round(float(r[k]), 2) for k in ("x0", "y0", "x1", "y1")] == [round(v, 2) for v in gt[r["id"]]["bbox"]] and r["texto"] == gt[r["id"]]["text"] for r in rows)
     assert len({(r["pagina"], r["x0"], r["y0"]) for r in rows}) == 46                       # caixas distintas: resolve os valores repetidos na mesma página
     import pymupdf
-    d = pymupdf.open(P.PDF_ORIGEM)
+    d = pymupdf.open(ENT / P.PDF_NOME)                                                       # PDF do pacote (cópia byte a byte do original, versionada no repositório)
     for r in rows:
         x0, y0, x1, y1 = (float(r[k]) for k in ("x0", "y0", "x1", "y1"))
         assert r["texto"] in [w[4] for w in d[int(r["pagina"]) - 1].get_text("words", clip=pymupdf.Rect(x0 - .5, y0 - .5, x1 + .5, y1 + .5))]
@@ -43,7 +43,7 @@ def test_coordenadas_batem_com_o_pdf_e_com_a_etapa0_e_sao_unicas():
 
 def test_gerar_nao_sobrescreve_e_texto_diferente_e_recusado(tmp_path):
     with pytest.raises(FileExistsError): C.gerar()
-    assert sha(P.PDF_ORIGEM) == P.PDF_SHA256                                                  # PDF de origem intacto
+    assert sha(ENT / P.PDF_NOME) == P.PDF_SHA256                                              # PDF do pacote intacto (mesmo hash do original)
     ruim = tmp_path / "c.csv"; linhas = list(csv.reader(open(ENT / P.CSV_NOME, encoding="utf-8-sig"))); linhas[1][2] = "999"
     csv.writer(open(ruim, "w", newline="", encoding="utf-8-sig")).writerows(linhas)
-    with pytest.raises(ValueError, match="diferem do CSV"): C.construir(csv_entregue=ruim)
+    with pytest.raises(ValueError, match="diferem do CSV"): C.construir(pdf_path=ENT / P.PDF_NOME, csv_entregue=ruim)
