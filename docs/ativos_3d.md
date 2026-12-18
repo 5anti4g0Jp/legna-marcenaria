@@ -33,6 +33,14 @@
 - Licenças (conferir antes de qualquer uso comercial): Three.js e esbuild costumam ser MIT, pdf.js Apache-2.0; o extrator Python usa PyMuPDF (AGPL).
 - O PDF original não está versionado no repositório do 3D.
 
+## Material de referência: vídeo do visualizador (registrado em 2026-12-18)
+- **Arquivo:** `WhatsApp_Video_2026-12-18_at_08.02.12.mp4`, enviado pelo responsável pelo projeto; 44,5 s, 1144 × 638, H.264 com áudio, 18,3 MB, SHA-256 `c0a4e898954d3e66d44bedbe59780910ef555b17f1f7907f8dfc920db600da27`.
+- **Não está versionado** no repositório (vídeo do usuário, pode conter dados do cliente); fica com o responsável. Este registro só o descreve.
+- **O que mostra (gravação de tela do visualizador 3D):** gabinete do lavabo (gavetas e portas abrindo), área de serviços (2460 × 2350 × 600 mm, 8 partes móveis, máquina de lavar, portas ripadas), home office (3070 × 2450 × 640 mm, 12 partes móveis, aviso de 8 pares que não abrem juntos) e estante (2160 × 2380 × 480 mm, sem partes móveis).
+- **Comparação com o build do repositório** (`marcenaria-3d/site/index.html`, conferida em 2026-12-18): mesmo modelo e mesmas medidas, por exemplo a área de serviços com 2460 × 2350 × 600 mm, 8 partes móveis e "largura 2460 mm confere com o PDF". O painel escuro do vídeo corresponde ao tema escuro automático que o código já tem.
+- **Ponto não confirmado:** no vídeo o seletor se chama "Peça"; no build testado, "Exemplo". A origem do rótulo não foi localizada no código (pode ser outro modo de uso, como depois de carregar um PDF).
+- **Limites:** só as imagens foram analisadas; o áudio não foi ouvido. O vídeo não é evidência de precisão de leitura nem de validação de medidas, e continua fora do escopo da entrega da Legna.
+
 ## Regras de isolamento
 1. Não importar código do 3D no `legna-marcenaria`; qualquer reaproveitamento exige aprovação e avaliação técnica e jurídica.
 2. Não excluir/arquivar o repositório `Legna-scanner` nem a branch `marcenaria-3d`.
